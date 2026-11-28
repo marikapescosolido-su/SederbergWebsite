@@ -16,6 +16,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const mapRange = (value, start, end) => clamp((value - start) / (end - start));
 const ease = value => 1 - Math.pow(1 - value, 3);
+const smoothStep = value => value * value * (3 - 2 * value);
 
 const profileData = {
   audrey: {
@@ -117,9 +118,9 @@ function renderStory() {
     const typeProgress = mapRange(progress, 0.31, 0.57);
     const screenContentOpacity = 1 - ease(mapRange(progress, 0.30, 0.41));
     const wordOpacity = ease(mapRange(progress, 0.43, 0.67));
-    const zoomIn = ease(mapRange(progress, 0.73, 0.96));
+    const zoomIn = smoothStep(mapRange(progress, 0.70, 0.985));
     const hardwareOpacity = clamp(zoomOut * (1 - zoomIn));
-    const frameOpacity = 1 - ease(mapRange(progress, 0.76, 0.95));
+    const frameOpacity = 1 - smoothStep(mapRange(progress, 0.73, 0.985));
     const captionIn = ease(mapRange(progress, 0.13, 0.28));
     const captionOut = ease(mapRange(progress, 0.47, 0.61));
     const captionOpacity = clamp(captionIn * (1 - captionOut));
@@ -145,8 +146,11 @@ function renderStory() {
     root.style.setProperty('--people-progress', atmosphereProgress.toFixed(4));
 
     personCards.forEach(card => {
-      const cardRect = card.getBoundingClientRect();
-      const colorProgress = ease(mapRange(window.innerHeight - cardRect.top, window.innerHeight * .68, window.innerHeight * .96));
+      const image = card.querySelector('.person-image');
+      const imageRect = (image || card).getBoundingClientRect();
+      const imageCenter = imageRect.top + imageRect.height * .5;
+      const travel = window.innerHeight - imageCenter;
+      const colorProgress = smoothStep(mapRange(travel, 0, window.innerHeight * .5));
       card.style.setProperty('--portrait-color', colorProgress.toFixed(4));
     });
   }
