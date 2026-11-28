@@ -38,7 +38,7 @@
     frontal: new THREE.Color('#c4421a'),
     parietal: new THREE.Color('#12908e'),
     temporal: new THREE.Color('#f98f45'),
-    limbic: new THREE.Color('#97cecc')
+    limbic: new THREE.Color('#e88fab')
   };
   const regionMeshes = new Map();
 
