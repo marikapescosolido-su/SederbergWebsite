@@ -2,6 +2,7 @@ const root = document.documentElement;
 const story = document.querySelector('.scroll-story');
 const researchNarrative = document.querySelector('.research-narrative');
 const computerStory = document.querySelector('.computer-story');
+const peopleSection = document.querySelector('.people-section');
 const typedWord = document.querySelector('.typed-word');
 const landingTyped = document.querySelector('.landing-typed');
 const chapters = document.querySelectorAll('.narrative-chapter');
@@ -80,6 +81,8 @@ function renderStory() {
 
   if (reducedMotion.matches) {
     if (typedWord) typedWord.textContent = 'people';
+    root.style.setProperty('--people-progress', '1');
+    personCards.forEach(card => card.style.setProperty('--portrait-color', '1'));
     return;
   }
 
@@ -129,6 +132,21 @@ function renderStory() {
     root.style.setProperty('--word-opacity', wordOpacity.toFixed(4));
     root.style.setProperty('--caption-opacity', captionOpacity.toFixed(4));
     if (typedWord) typedWord.textContent = word.slice(0, Math.ceil(typeProgress * word.length));
+  }
+
+  if (peopleSection) {
+    const rect = peopleSection.getBoundingClientRect();
+    const sectionHeight = Math.max(1, peopleSection.offsetHeight);
+    const entryProgress = clamp((window.innerHeight - rect.top) / sectionHeight);
+    const progress = entryProgress * entryProgress;
+    const atmosphereProgress = mapRange(progress, 0, .9);
+    root.style.setProperty('--people-progress', atmosphereProgress.toFixed(4));
+
+    personCards.forEach(card => {
+      const cardRect = card.getBoundingClientRect();
+      const colorProgress = ease(mapRange(window.innerHeight - cardRect.top, window.innerHeight * .68, window.innerHeight * .96));
+      card.style.setProperty('--portrait-color', colorProgress.toFixed(4));
+    });
   }
 }
 

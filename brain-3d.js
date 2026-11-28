@@ -10,21 +10,21 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 1;
   renderer.physicallyCorrectLights = true;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
   camera.position.set(0, 0.08, 4.6);
 
-  scene.add(new THREE.HemisphereLight(0xfff8ef, 0x789a91, 2.15));
-  const key = new THREE.DirectionalLight(0xffead9, 4.2);
+  scene.add(new THREE.HemisphereLight(0xfff8ef, 0x789a91, 0.9));
+  const key = new THREE.DirectionalLight(0xffead9, 1.65);
   key.position.set(-3.5, 4.5, 5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbadfd4, 3.4);
+  const rim = new THREE.DirectionalLight(0x97cecc, 1.25);
   rim.position.set(4, 1.5, -4);
   scene.add(rim);
-  const fill = new THREE.PointLight(0xff8b5e, 2.1, 9);
+  const fill = new THREE.PointLight(0xf98f45, 0.75, 9);
   fill.position.set(-2.2, -1.2, 3.2);
   scene.add(fill);
 
@@ -33,18 +33,18 @@
   let activeRegion = narrative.dataset.active || 'frontal';
   let ready = false;
 
-  const neutral = new THREE.Color('#cfd7d8');
+  const neutral = new THREE.Color('#97cecc');
   const activeColors = {
-    frontal: new THREE.Color('#d93608'),
-    parietal: new THREE.Color('#287444'),
-    temporal: new THREE.Color('#c77d04'),
-    limbic: new THREE.Color('#a91f59')
+    frontal: new THREE.Color('#c4421a'),
+    parietal: new THREE.Color('#12908e'),
+    temporal: new THREE.Color('#f98f45'),
+    limbic: new THREE.Color('#97cecc')
   };
   const regionMeshes = new Map();
 
   const createMaterial = () => new THREE.MeshPhysicalMaterial({
     color: neutral.clone(),
-    emissive: new THREE.Color('#27312f'),
+    emissive: new THREE.Color('#16594a'),
     emissiveIntensity: 0.035,
     roughness: 0.18,
     metalness: 0,
@@ -69,7 +69,7 @@
       const isActive = regionsFor(region).includes(name);
       const internalView = region === 'limbic';
       mesh.material.color.copy(isActive ? activeColors[region] : neutral);
-      mesh.material.emissive.copy(isActive ? activeColors[region] : new THREE.Color('#27312f'));
+      mesh.material.emissive.copy(isActive ? activeColors[region] : new THREE.Color('#16594a'));
       mesh.material.emissiveIntensity = isActive ? 0.24 : 0.03;
       mesh.material.opacity = isActive ? 1 : (internalView && name.includes('-lobe') ? 0.13 : 0.27);
       mesh.material.transmission = isActive ? 0 : (internalView ? 0.55 : 0.42);
