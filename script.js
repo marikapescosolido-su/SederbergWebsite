@@ -119,6 +119,7 @@ function renderStory() {
     const wordOpacity = ease(mapRange(progress, 0.43, 0.67));
     const zoomIn = ease(mapRange(progress, 0.73, 0.96));
     const hardwareOpacity = clamp(zoomOut * (1 - zoomIn));
+    const frameOpacity = 1 - ease(mapRange(progress, 0.76, 0.95));
     const captionIn = ease(mapRange(progress, 0.13, 0.28));
     const captionOut = ease(mapRange(progress, 0.47, 0.61));
     const captionOpacity = clamp(captionIn * (1 - captionOut));
@@ -128,6 +129,7 @@ function renderStory() {
     root.style.setProperty('--computer-progress', progress.toFixed(4));
     root.style.setProperty('--computer-scale', computerScale.toFixed(4));
     root.style.setProperty('--hardware-opacity', hardwareOpacity.toFixed(4));
+    root.style.setProperty('--frame-opacity', frameOpacity.toFixed(4));
     root.style.setProperty('--screen-content-opacity', screenContentOpacity.toFixed(4));
     root.style.setProperty('--word-opacity', wordOpacity.toFixed(4));
     root.style.setProperty('--caption-opacity', captionOpacity.toFixed(4));
