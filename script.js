@@ -11,6 +11,7 @@ const peopleGrid = document.querySelector('.people-grid');
 const alumniAlbum = document.querySelector('.alumni-album');
 const albumBook = document.querySelector('.album-book');
 const albumSheets = document.querySelectorAll('.album-sheet');
+const albumCaptionLabels = document.querySelectorAll('.album-caption small');
 const profileDialog = document.querySelector('.person-dialog');
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
@@ -320,6 +321,18 @@ function fitProfileRole() {
   });
 }
 
+function fitAlbumCaptions() {
+  albumCaptionLabels.forEach(label => {
+    label.style.fontSize = '';
+    const available = label.parentElement.clientWidth;
+    const measured = label.scrollWidth;
+    if (!available || measured <= available) return;
+    const baseSize = parseFloat(getComputedStyle(label).fontSize);
+    const fittedSize = Math.max(4, baseSize * (available / measured) * .96);
+    label.style.fontSize = `${fittedSize.toFixed(2)}px`;
+  });
+}
+
 function renderProfileRole(roleElement, value) {
   const [title, ...affiliationParts] = value.split(' · ');
   const titleLine = document.createElement('span');
@@ -359,8 +372,12 @@ window.addEventListener('resize', () => {
   requestRender();
   drawPeopleWire();
   fitProfileRole();
+  fitAlbumCaptions();
 });
-window.addEventListener('load', drawPeopleWire, { once: true });
+window.addEventListener('load', () => {
+  drawPeopleWire();
+  fitAlbumCaptions();
+}, { once: true });
 reducedMotion.addEventListener?.('change', requestRender);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
@@ -380,4 +397,5 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
 startLandingTyping();
 drawPeopleWire();
+fitAlbumCaptions();
 renderStory();
