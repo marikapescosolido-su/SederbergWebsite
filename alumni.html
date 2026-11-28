@@ -22,16 +22,40 @@
       <div><p class="alumni-kicker">The extended MaTRIX community</p><h1>Lab Alumni</h1></div>
       <p class="alumni-intro">Celebrating the researchers and students who have helped shape the questions, methods, and collaborations of MaTRIX.</p>
     </div>
-    <section class="alumni-grid" aria-label="Lab alumni">
-      <button class="person" type="button" data-person="dessi"><span class="person-image"><img src="assets/images/dessi-pinson.png" alt="Dessi Pinson"></span><span class="role">Undergraduate Researcher · GT</span><strong>Dessi Pinson</strong></button>
-      <button class="person" type="button" data-person="jennifer"><span class="person-image"><img src="assets/images/jennifer-fenton.jpg" alt="Jennifer Fenton"></span><span class="role">Undergraduate Researcher · GT</span><strong>Jennifer Fenton</strong></button>
+    <section class="alumni-album" aria-label="Scrollable lab alumni photo album">
+      <div class="album-sticky">
+        <div class="album-book">
+          <section class="album-sheet album-cover" aria-label="Album cover">
+            <div class="album-cover-title">
+              <p>MaTRIX Laboratory</p>
+              <h2>Our alumni album</h2>
+            </div>
+          </section>
+          <section class="album-sheet album-page" aria-label="Alumni album page 1">
+            <div class="album-page-heading"><p>MaTRIX memories</p><span>Page 01</span></div>
+            <div class="album-photo-grid">
+              <button class="album-profile" type="button" data-person="dessi">
+                <span class="album-photo"><img src="assets/images/dessi-pinson.png" alt="Dessi Pinson"></span>
+                <span class="album-caption"><strong>Dessi Pinson</strong><small>Undergraduate Researcher · GT</small></span>
+              </button>
+              <button class="album-profile" type="button" data-person="jennifer">
+                <span class="album-photo"><img src="assets/images/jennifer-fenton.jpg" alt="Jennifer Fenton"></span>
+                <span class="album-caption"><strong>Jennifer Fenton</strong><small>Undergraduate Researcher · GT</small></span>
+              </button>
+            </div>
+            <p class="album-page-note">Researchers who helped shape MaTRIX.</p>
+          </section>
+        </div>
+        <div class="album-instruction"><span class="album-instruction-rule" aria-hidden="true"></span><p><strong>Scroll down to</strong><em>open the album</em></p></div>
+        <div class="album-scroll-progress" aria-hidden="true"><span></span></div>
+      </div>
     </section>
   </main>
   <dialog class="person-dialog" aria-labelledby="profile-name">
     <button class="profile-close" type="button" aria-label="Close profile">×</button>
     <div class="profile-layout">
-      <div class="profile-image-wrap"><img class="profile-image" src="" alt=""></div>
-      <div class="profile-copy"><p class="profile-role"></p><h2 id="profile-name"></h2><p class="profile-description"></p></div>
+      <div class="profile-image-wrap"><img class="profile-image" src="" alt=""><h2 id="profile-name"></h2></div>
+      <div class="profile-copy"><p class="profile-role"></p><p class="profile-description"></p></div>
     </div>
   </dialog>
   <footer class="site-footer"><img src="assets/images/gt-extended.png" alt="Georgia Institute of Technology"><p>MaTRIX Laboratory · Georgia Tech</p><a href="index.html#people">Current lab</a></footer>

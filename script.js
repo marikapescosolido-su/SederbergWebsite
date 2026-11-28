@@ -6,8 +6,11 @@ const peopleSection = document.querySelector('.people-section');
 const typedWord = document.querySelector('.typed-word');
 const landingTyped = document.querySelector('.landing-typed');
 const chapters = document.querySelectorAll('.narrative-chapter');
-const personCards = document.querySelectorAll('.person[data-person]');
+const personCards = document.querySelectorAll('.person[data-person], .album-profile[data-person]');
 const peopleGrid = document.querySelector('.people-grid');
+const alumniAlbum = document.querySelector('.alumni-album');
+const albumBook = document.querySelector('.album-book');
+const albumSheets = document.querySelectorAll('.album-sheet');
 const profileDialog = document.querySelector('.person-dialog');
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
@@ -76,10 +79,37 @@ const profileData = {
 
 let ticking = false;
 
+function renderAlbum() {
+  if (!alumniAlbum || !albumSheets.length) return;
+  const turnablePages = Math.max(0, albumSheets.length - 1);
+  const rect = alumniAlbum.getBoundingClientRect();
+  const travel = Math.max(1, alumniAlbum.offsetHeight - window.innerHeight);
+  const progress = reducedMotion.matches ? 1 : clamp((70 - rect.top) / travel);
+  const albumOpen = smoothStep(mapRange(progress, .12, .55));
+  alumniAlbum.style.setProperty('--album-progress', progress.toFixed(4));
+  alumniAlbum.style.setProperty('--album-open', albumOpen.toFixed(4));
+  if (albumBook) {
+    const startLeft = parseFloat(getComputedStyle(albumBook).marginLeft) || 0;
+    const targetLeft = window.innerWidth / 2;
+    albumBook.style.setProperty('--album-x', `${Math.max(0, targetLeft - startLeft) * albumOpen}px`);
+  }
+
+  albumSheets.forEach((sheet, index) => {
+    sheet.style.zIndex = String(albumSheets.length - index);
+    if (index >= turnablePages) return;
+    const start = .12 + (index * .43 / turnablePages);
+    const end = .12 + ((index + 1) * .43 / turnablePages);
+    const turn = smoothStep(mapRange(progress, start, end));
+    sheet.style.setProperty('--page-turn', turn.toFixed(4));
+    if (turn > .5) sheet.style.zIndex = '0';
+  });
+}
+
 function renderStory() {
   ticking = false;
   const scrollY = window.scrollY;
   header.classList.toggle('scrolled', scrollY > 40);
+  renderAlbum();
 
   if (reducedMotion.matches) {
     if (typedWord) typedWord.textContent = 'people';
@@ -195,13 +225,19 @@ function drawPeopleWire() {
   svg.style.height = `${svgHeight}px`;
 
   rows.forEach((row, rowIndex) => {
-    const amplitude = 11 + (rowIndex % 4) * 3;
+    const amplitude = 5 + (rowIndex % 4) * 1.5;
     const phase = .75 + rowIndex * 1.31;
-    const baseY = row.top - 21;
+    const baseY = row.top - 7;
+    const firstCard = row.cards[0];
+    const lastCard = row.cards[row.cards.length - 1];
+    const firstClipCenter = leftHang + firstCard.offsetLeft + firstCard.offsetWidth / 2;
+    const lastClipCenter = leftHang + lastCard.offsetLeft + lastCard.offsetWidth / 2;
+    const startX = rowIndex === 0 ? 0 : firstClipCenter;
+    const endX = rowIndex === rows.length - 1 ? svgWidth : lastClipCenter;
     const points = Array.from({ length: 9 }, (_, index) => {
-      const x = (svgWidth / 8) * index;
+      const x = startX + ((endX - startX) / 8) * index;
       const wave = Math.sin(index * 1.37 + phase) * amplitude;
-      const ripple = Math.cos(index * .73 + phase * 1.8) * 4;
+      const ripple = Math.cos(index * .73 + phase * 1.8) * 2;
       return { x, y: baseY + wave + ripple };
     });
 
