@@ -186,7 +186,7 @@ button{font:inherit}
 }
 .profile-image-wrap h2{margin:22px 0 0;font-family:var(--display-font);font-size:clamp(30px,3.4vw,46px);line-height:.95;letter-spacing:-.045em}
 .profile-copy{min-width:0;padding:clamp(68px,6vw,88px) clamp(44px,6vw,82px)}
-.profile-copy .profile-role{margin:0 0 30px;color:var(--ink);font-family:var(--display-font);font-size:clamp(23px,2.5vw,34px);font-weight:700;line-height:1.05;letter-spacing:-.025em;text-transform:none}
+.profile-copy .profile-role{display:flex;flex-direction:column;gap:7px;width:100%;margin:0 0 30px;color:var(--ink);font-family:var(--display-font);line-height:1.05;letter-spacing:-.025em;text-transform:none}.profile-role-title,.profile-affiliation{display:block;max-width:100%;white-space:nowrap}.profile-role-title{font-size:clamp(23px,2.5vw,34px);font-weight:700}.profile-affiliation{color:var(--muted);font-size:clamp(15px,1.7vw,22px);font-weight:600;letter-spacing:-.01em}
 
 /* Scroll-driven alumni photo album */
 .alumni-main{overflow:clip}

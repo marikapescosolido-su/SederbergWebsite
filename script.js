@@ -304,17 +304,47 @@ function startLandingTyping() {
   typeNext();
 }
 
+function fitProfileRole() {
+  if (!profileDialog?.open) return;
+  const role = profileDialog.querySelector('.profile-role');
+  if (!role) return;
+  const available = role.clientWidth;
+  if (!available) return;
+  role.querySelectorAll('span').forEach(line => {
+    line.style.fontSize = '';
+    const measured = line.scrollWidth;
+    if (measured <= available) return;
+    const baseSize = parseFloat(getComputedStyle(line).fontSize);
+    const fittedSize = Math.max(8, baseSize * (available / measured) * .98);
+    line.style.fontSize = `${fittedSize.toFixed(2)}px`;
+  });
+}
+
+function renderProfileRole(roleElement, value) {
+  const [title, ...affiliationParts] = value.split(' · ');
+  const titleLine = document.createElement('span');
+  titleLine.className = 'profile-role-title';
+  titleLine.textContent = title;
+  roleElement.replaceChildren(titleLine);
+  if (!affiliationParts.length) return;
+  const affiliationLine = document.createElement('span');
+  affiliationLine.className = 'profile-affiliation';
+  affiliationLine.textContent = affiliationParts.join(' · ');
+  roleElement.append(affiliationLine);
+}
+
 function openProfile(key) {
   const profile = profileData[key];
   if (!profile || !profileDialog) return;
   const image = profileDialog.querySelector('.profile-image');
   image.src = profile.image;
   image.alt = profile.name;
-  profileDialog.querySelector('.profile-role').textContent = profile.role;
+  renderProfileRole(profileDialog.querySelector('.profile-role'), profile.role);
   profileDialog.querySelector('#profile-name').textContent = profile.name;
   profileDialog.querySelector('.profile-description').textContent = profile.description;
   profileDialog.showModal();
   document.body.classList.add('profile-open');
+  requestAnimationFrame(fitProfileRole);
 }
 
 personCards.forEach(card => card.addEventListener('click', () => openProfile(card.dataset.person)));
@@ -328,6 +358,7 @@ window.addEventListener('scroll', requestRender, { passive: true });
 window.addEventListener('resize', () => {
   requestRender();
   drawPeopleWire();
+  fitProfileRole();
 });
 window.addEventListener('load', drawPeopleWire, { once: true });
 reducedMotion.addEventListener?.('change', requestRender);
