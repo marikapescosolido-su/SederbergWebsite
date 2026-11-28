@@ -74,6 +74,10 @@ const profileData = {
   eslam: {
     name: 'Eslam Abdelaleem', role: 'Postdoc · GT', image: 'assets/images/eslam-abdelaleem.jpg',
     description: 'Salam! I’m Eslam, and I work at the intersection of physics, biology, neuroscience, computer science, data science, and probably other fields. My current research focuses on making sense of high-dimensional neural recordings—figuring out what really matters in the data and building simple yet accurate models to describe it. I earned my undergraduate degree from Zewail City, Egypt, in 2019, where I worked on machine learning models for auditory attention and ran Monte Carlo simulations for my graduation project (because what’s physics without a little randomness?). Then, I went down the rabbit hole of theoretical physics and neural networks during my Ph.D. at Emory University under Dr. Ilya Nemenman supervision, focusing on information-theoretic approaches to dimensionality reduction—among other things. Basically, I explored better ways to compress and interpret complex data while staying true to the underlying physics. When I’m not wrangling data or tweaking models, I’m probably wondering why I learned High Valyrian during the pandemic lock down—or trying to convince people that physics and neuroscience are just two sides of the same coin.'
+  },
+  sina: {
+    name: 'Sina Dabiri', role: 'PhD Candidate · GT / Emory', image: 'assets/images/sina-dabiri.jpg',
+    description: 'I am a PhD candidate in Biomedical Engineering at Georgia Tech and Emory University, working at the intersection of computational neuroscience and neural signal processing. I develop and evaluate dimensionality reduction frameworks to study latent neural dynamics in human EEG recordings, with a focus on temporal expectation and brain-computer interfaces.'
   }
 };
 

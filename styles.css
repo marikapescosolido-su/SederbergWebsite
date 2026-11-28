@@ -149,6 +149,7 @@ button{font:inherit}
   transform:translateX(-50%)
 }
 .person-image{border-radius:3px}
+.person[data-person="sina"] .person-image img{object-position:50% 24%}
 .person .role{margin-top:20px}
 @keyframes float-card{0%,100%{transform:translateY(0) rotate(var(--card-tilt))}50%{transform:translateY(5px) rotate(calc(var(--card-tilt) + .55deg))}}
 .person:hover,.person:focus-visible{transform:translateY(-7px) rotate(0deg)}
