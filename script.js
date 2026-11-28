@@ -7,6 +7,7 @@ const typedWord = document.querySelector('.typed-word');
 const landingTyped = document.querySelector('.landing-typed');
 const chapters = document.querySelectorAll('.narrative-chapter');
 const personCards = document.querySelectorAll('.person[data-person]');
+const peopleGrid = document.querySelector('.people-grid');
 const profileDialog = document.querySelector('.person-dialog');
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
@@ -162,6 +163,75 @@ function requestRender() {
   requestAnimationFrame(renderStory);
 }
 
+function drawPeopleWire() {
+  if (!peopleGrid) return;
+  const cards = [...peopleGrid.querySelectorAll(':scope > .person')];
+  if (!cards.length) return;
+
+  const gridRect = peopleGrid.getBoundingClientRect();
+  const leftHang = Math.max(100, gridRect.left + 32);
+  const rightHang = Math.max(100, window.innerWidth - gridRect.right + 32);
+  const svgWidth = peopleGrid.clientWidth + leftHang + rightHang;
+  const svgHeight = peopleGrid.offsetHeight;
+  const rows = [];
+
+  cards.forEach(card => {
+    const top = card.offsetTop;
+    let row = rows.find(candidate => Math.abs(candidate.top - top) < 8);
+    if (!row) {
+      row = { top, cards: [] };
+      rows.push(row);
+    }
+    row.cards.push(card);
+  });
+
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  svg.classList.add('people-wire');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+  svg.style.left = `${-leftHang}px`;
+  svg.style.width = `${svgWidth}px`;
+  svg.style.height = `${svgHeight}px`;
+
+  rows.forEach((row, rowIndex) => {
+    const amplitude = 11 + (rowIndex % 4) * 3;
+    const phase = .75 + rowIndex * 1.31;
+    const baseY = row.top - 21;
+    const points = Array.from({ length: 9 }, (_, index) => {
+      const x = (svgWidth / 8) * index;
+      const wave = Math.sin(index * 1.37 + phase) * amplitude;
+      const ripple = Math.cos(index * .73 + phase * 1.8) * 4;
+      return { x, y: baseY + wave + ripple };
+    });
+
+    let pathData = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let index = 1; index < points.length - 1; index += 1) {
+      const point = points[index];
+      const next = points[index + 1];
+      const midX = (point.x + next.x) / 2;
+      const midY = (point.y + next.y) / 2;
+      pathData += ` Q ${point.x.toFixed(1)} ${point.y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+    }
+    const last = points[points.length - 1];
+    pathData += ` T ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+
+    const shadow = document.createElementNS(namespace, 'path');
+    shadow.classList.add('wire-shadow');
+    shadow.setAttribute('d', pathData);
+    svg.appendChild(shadow);
+
+    const highlight = document.createElementNS(namespace, 'path');
+    highlight.classList.add('wire-highlight');
+    highlight.setAttribute('d', pathData);
+    highlight.setAttribute('transform', 'translate(0 3.5)');
+    svg.appendChild(highlight);
+  });
+
+  peopleGrid.querySelector('.people-wire')?.remove();
+  peopleGrid.prepend(svg);
+}
+
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   menuButton.setAttribute('aria-expanded', String(open));
@@ -215,7 +285,11 @@ profileDialog?.addEventListener('click', event => {
 profileDialog?.addEventListener('close', () => document.body.classList.remove('profile-open'));
 
 window.addEventListener('scroll', requestRender, { passive: true });
-window.addEventListener('resize', requestRender);
+window.addEventListener('resize', () => {
+  requestRender();
+  drawPeopleWire();
+});
+window.addEventListener('load', drawPeopleWire, { once: true });
 reducedMotion.addEventListener?.('change', requestRender);
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
@@ -234,4 +308,5 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 startLandingTyping();
+drawPeopleWire();
 renderStory();
