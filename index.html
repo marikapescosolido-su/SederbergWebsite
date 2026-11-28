@@ -1,31 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MaTRIX Laboratory</title><link rel="icon" href="assets/images/favicon.ico"><link rel="stylesheet" href="styles.css?v=2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MaTRIX Laboratory — Modelling and Theory with Robust Integration of Experiments at Georgia Tech.">
+  <title>MaTRIX Laboratory</title>
+  <link rel="icon" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="brand-bar"><div class="container"><a href="https://www.gatech.edu/"><img src="assets/images/gt-logo.svg" alt="Georgia Institute of Technology"></a></div></div>
-  <header class="site-header"><div class="container site-header-inner">
-    <a class="site-name" href="./">MaTRIX Laboratory</a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <button class="search-toggle" aria-label="Toggle search interface" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 5 5"></path></svg></button>
-    <div class="nav-row"><nav class="main-nav" aria-label="Main navigation"><a class="active" href="./">MaTRIX Laboratory</a><a href="people/">People</a><a href="publications/">Publications</a><a href="contact/">Contact us</a></nav></div>
-    <form class="search-panel" role="search"><input name="q" aria-label="Search this page" placeholder="Search this page"><button type="submit">Search</button></form>
-  </div></header>
-  <main id="content" class="home-page"><article class="container prose">
-    <h1>MaTRIX Laboratory</h1>
-    <img class="matrix-logo" src="assets/images/matrix-logo.png" alt="matrix lab logo (a tangerine with a matrix after a nonlinear transformation as the flesh)">
-    <p>The last two decades have seen an explosion in our ability to collect and analyze complicated, high-dimensional neural datasets. For instance, using advance imaging or high-density multi-channel electrode arrays, we can now examine activity from thousands to hundreds of thousands of individual neurons, simultaneously. What we have learned from these recordings is that the brain is not static and it is not random: neurons change patterns of activity dynamically and exhibit intricate patterns of correlation. We also know far more about the components of neural circuits than ever before. Perhaps one of the best exemplars of this rich structure are the constellations of cell types inferred from patterns of single-cell RNAseq expression. Where once a modeler would have constructed a network of excitatory and inhibitory cells, we now know fine details of microcircuity composition and connectivity.</p>
-    <p>Despite the wealth of detail, there is nowhere near enough data to exactly circuits in the level of detail necessary if one even wanted an exact model of the brain. Moreover, we know, from fundamental work in neuromodulation, that it is not good enough to know network parameters on average or one at a time. Depending on relationships <em>between</em> parameters, networks with the same average parameters can show fundamentally different behavior. What biological details matter? What aspects of neural activity patterns are surprising? How do we know what is surprising?</p>
-    <p>The MaTRIX (Modelling and Theory with Robust Integration of Experiments) Laboratory, led by physicist-neuroscientist Audrey Sederberg, uses computational and theoretical methods to examine these questions across many systems — different brain areas, different individuals, and different species. We are a theory-driven lab, but we engage deeply with data and experiment through extensive collaboration.</p>
-  </article></main>
-  <footer class="site-footer"><div class="container footer-grid">
-    <section class="footer-col"><strong>Georgia Institute of Technology</strong><p>North Avenue<br>Atlanta, GA 30332</p><p>⌕ <a href="tel:+14048942000">+1 404.894.2000</a></p><p>⌖ <a href="https://map.gatech.edu/">Campus Map</a></p></section>
-    <section class="footer-col"><strong>General</strong><ul><li><a href="https://directory.gatech.edu/">Directory</a></li><li><a href="https://hr.gatech.edu/employment/careers">Employment</a></li><li><a href="https://www.gatech.edu/emergency/">Emergency Information</a></li></ul></section>
-    <section class="footer-col"><strong>Legal</strong><ul><li><a href="https://www.gatech.edu/privacy">Legal &amp; Privacy Information</a></li><li><a href="https://gbi.georgia.gov/human-trafficking-notice">Human Trafficking Notice</a></li><li><a href="https://titleix.gatech.edu/">Title IX/Sexual Misconduct</a></li><li><a href="https://osi.gatech.edu/hazing-conduct-history">Hazing Public Disclosures</a></li><li><a href="https://www.gatech.edu/accessibility/">Accessibility</a></li><li><a href="https://www.gatech.edu/accountability/">Accountability</a></li><li><a href="https://www.gatech.edu/accreditation/">Accreditation</a></li><li><a href="https://www.policylibrary.gatech.edu/employment/equal-opportunity-nondiscrimination-and-anti-harassment-policy">Equal Opportunity, Nondiscrimination, and Anti-Harassment Policy</a></li><li><a href="https://secure.ethicspoint.com/domain/media/en/gui/76612/index.html">Report Free Speech and Censorship Concerns</a></li></ul></section>
-    <section class="footer-col footer-identity"><img src="assets/images/gt-extended.png" alt="Georgia Institute of Technology"><p>© 2026 Georgia Institute of Technology</p><a class="footer-login" href="https://sites.gatech.edu/sederberg/wp-login.php?action=shibboleth">↪ GT LOGIN</a></section>
-  </div></footer>
-  <script src="script.js"></script>
-</body></html>
+  <a class="skip-link" href="#research">Skip to content</a>
+  <header class="site-header">
+    <div class="gt-mark"><img src="assets/images/gt-extended.png" alt="Georgia Institute of Technology"></div>
+    <a class="lab-wordmark" href="#top">MaTRIX Laboratory</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation"><a href="#research">Research</a><a href="#computer">People</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="scroll-story" aria-labelledby="hero-title">
+      <div class="story-sticky">
+        <div class="story-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span class="landing-typed" aria-hidden="true"></span><span class="sr-only">MaTRIX Laboratory</span><span class="landing-cursor" aria-hidden="true"></span></h1>
+            <p class="hero-deck">We are a interdisciplinary theoretical lab at Georgia Tech shared between the Schools of Psychology and Physics. Our group studies various topics in neuroscience and theoretical biophysics including neural criticality, information theory, topological data analysis, and machine learning. On this github you can find publically available code.</p>
+            <p class="scroll-cue"><span></span> Scroll to follow the signal</p>
+          </div>
+          <div class="rolling-orbit" aria-hidden="true"><div class="rolling-circle"><img src="assets/images/matrix-logo.png" alt=""></div></div>
+          <div class="reveal-copy">
+            <p class="eyebrow">The question</p>
+            <h2>What biological details matter?</h2>
+            <p>What aspects of neural activity patterns are surprising? How do we know what is surprising?</p>
+          </div>
+        </div>
+        <div class="story-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section id="research" class="research-narrative" data-active="frontal" aria-label="The MaTRIX research story">
+      <div class="brain-stage" aria-hidden="true">
+        <div class="brain-orbit">
+          <div class="brain-model">
+            <canvas class="brain-canvas"></canvas>
+            <span class="brain-loading">Building the 3D brain…</span>
+          </div>
+          <span class="brain-shadow"></span>
+        </div>
+      </div>
+
+      <article class="narrative-chapter chapter-data" data-region="frontal">
+        <div class="chapter-copy"><p class="eyebrow">Observation at a new scale</p><h2>An explosion of high-dimensional data.</h2><p>The last two decades have seen an explosion in our ability to collect and analyze complicated, <mark>high-dimensional neural datasets</mark>. For instance, using advance imaging or high-density multi-channel electrode arrays, we can now examine activity from <strong>thousands to hundreds of thousands of individual neurons, simultaneously.</strong></p></div>
+      </article>
+      <article class="narrative-chapter chapter-dynamics" data-region="parietal">
+        <div class="chapter-copy"><p class="eyebrow">A dynamic, structured system</p><h2>Patterns change—and cell identity matters.</h2><p>What we have learned from these recordings is that <mark>the brain is not static and it is not random</mark>: neurons change patterns of activity dynamically and exhibit intricate patterns of correlation. We also know far more about the components of neural circuits than ever before. Perhaps one of the best exemplars of this rich structure are the constellations of cell types inferred from patterns of single-cell RNAseq expression. Where once a modeler would have constructed a network of excitatory and inhibitory cells, we now know <strong>fine details of microcircuity composition and connectivity.</strong></p></div>
+      </article>
+      <article class="narrative-chapter chapter-structure" data-region="temporal">
+        <div class="chapter-copy"><p class="eyebrow">The limits of exactness</p><h2>Average parameters are not enough.</h2><p>Despite the wealth of detail, there is nowhere near enough data to exactly circuits in the level of detail necessary if one even wanted an exact model of the brain. Moreover, we know, from fundamental work in neuromodulation, that it is not good enough to know network parameters on average or one at a time. Depending on relationships <em>between</em> parameters, networks with the same average parameters can show <strong>fundamentally different behavior.</strong></p></div>
+      </article>
+      <article class="narrative-chapter chapter-matrix" data-region="limbic">
+        <div class="chapter-copy"><p class="eyebrow">The MaTRIX approach</p><h2>Theory driven.<br>Deeply collaborative.</h2><p>The MaTRIX (Modelling and Theory with Robust Integration of Experiments) Laboratory, led by physicist-neuroscientist Audrey Sederberg, uses <mark>computational and theoretical methods</mark> to examine these questions across many systems — different brain areas, different individuals, and different species. We are a theory-driven lab, but we engage deeply with data and experiment through <strong>extensive collaboration.</strong></p></div>
+      </article>
+    </section>
+
+    <section id="computer" class="computer-story" aria-label="Transition from computation to the people of MaTRIX">
+      <div class="computer-sticky">
+        <p class="computer-caption">Computational &amp;<br>theoretical methods</p>
+        <div class="laptop" aria-hidden="true">
+          <div class="laptop-lid">
+            <div class="camera-dot"></div>
+            <div class="laptop-screen">
+              <div class="screen-site">
+                <div class="screen-nav"><span>MaTRIX Laboratory</span><span>Research&nbsp;&nbsp;&nbsp;People</span></div>
+                <div class="screen-hero"><div><small>COMPUTATIONAL &amp; THEORETICAL NEUROSCIENCE</small><strong>Across systems.<br>Across scales.</strong></div><img src="assets/images/matrix-logo.png" alt=""></div>
+                <div class="typed-command"><span class="typed-word"></span><span class="typing-cursor"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"><div class="keyboard" aria-hidden="true"></div><div class="trackpad"></div></div>
+        </div>
+        <div class="computer-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section id="people" class="people-section section-pad">
+      <div class="section-head light people-heading"><p class="section-number">People</p><h2>The people of MaTRIX.</h2></div>
+      <div class="people-grid">
+        <button class="person" type="button" data-person="audrey"><span class="person-image"><img src="assets/images/audrey-sederberg.jpg" alt="Audrey Sederberg"></span><span class="role">Principal Investigator · GT</span><strong>Audrey Sederberg</strong></button>
+        <button class="person" type="button" data-person="avishek"><span class="person-image"><img src="assets/images/avishek-chatterjee.jpg" alt="Avishek Chatterjee"></span><span class="role">Postdoc · UMN</span><strong>Avishek Chatterjee</strong></button>
+        <button class="person" type="button" data-person="keith"><span class="person-image"><img src="assets/images/keith-van-antwerp.jpg" alt="Keith Van Antwerp"></span><span class="role">Research Engineer · GT</span><strong>Keith Van Antwerp</strong></button>
+        <button class="person" type="button" data-person="sam"><span class="person-image"><img src="assets/images/sam-brunson.jpg" alt="Sam Brunson"></span><span class="role">Graduate Student · UMN</span><strong>Sam Brunson</strong></button>
+        <button class="person" type="button" data-person="rachel"><span class="person-image"><img src="assets/images/rachel-dick.jpeg" alt="Rachel Dick"></span><span class="role">Graduate Student · UMN</span><strong>Rachel Dick</strong></button>
+        <button class="person" type="button" data-person="joe"><span class="person-image"><img src="assets/images/joe-emerson.jpg" alt="Joe Emerson"></span><span class="role">Graduate Student · UMN</span><strong>Joe Emerson</strong></button>
+        <button class="person" type="button" data-person="luna"><span class="person-image"><img src="assets/images/luna-kettlewell.jpg" alt="Luna Kettlewell"></span><span class="role">Graduate Student · UMN</span><strong>Luna Kettlewell</strong></button>
+        <button class="person" type="button" data-person="shane"><span class="person-image"><img src="assets/images/shane-li.jpg" alt="M. Shane Li"></span><span class="role">Research Scientist · GT</span><strong>M. Shane Li</strong></button>
+        <button class="person" type="button" data-person="vanessa"><span class="person-image"><img src="assets/images/vanessa-morgan.png" alt="Vanessa Morgan"></span><span class="role">Graduate Student · UMN</span><strong>Vanessa Morgan</strong></button>
+        <button class="person" type="button" data-person="jennifer"><span class="person-image"><img src="assets/images/jennifer-fenton.jpg" alt="Jennifer Fenton"></span><span class="role">Undergraduate Researcher · GT</span><strong>Jennifer Fenton</strong></button>
+        <button class="person" type="button" data-person="dessi"><span class="person-image"><img src="assets/images/dessi-pinson.png" alt="Dessi Pinson"></span><span class="role">Undergraduate Researcher · GT</span><strong>Dessi Pinson</strong></button>
+        <button class="person" type="button" data-person="anuk"><span class="person-image"><img src="assets/images/anuk-dias.jpg" alt="Anuk Dias"></span><span class="role">Undergraduate Researcher · UMN/GT</span><strong>Anuk Dias</strong></button>
+        <button class="person" type="button" data-person="eslam"><span class="person-image"><img src="assets/images/eslam-abdelaleem.jpg" alt="Eslam Abdelaleem"></span><span class="role">Postdoc · GT</span><strong>Eslam Abdelaleem</strong></button>
+      </div>
+    </section>
+
+    <dialog class="person-dialog" aria-labelledby="profile-name">
+      <button class="profile-close" type="button" aria-label="Close profile">×</button>
+      <div class="profile-layout">
+        <div class="profile-image-wrap"><img class="profile-image" src="" alt=""></div>
+        <div class="profile-copy"><p class="profile-role"></p><h2 id="profile-name"></h2><p class="profile-description"></p></div>
+      </div>
+    </dialog>
+
+    <section id="publications" class="publications-section section-pad">
+      <div class="section-head"><p class="section-number">03 / Selected publications</p><h2>Across scales, from spikes to latent dynamics.</h2></div>
+      <ol class="publication-list">
+        <li><span>2024</span><p><strong>Sederberg, A., Pala, A., Stanley, G.</strong> Latent dynamics of primary sensory cortical population activity structured by fluctuations in the local field potential. <em>Frontiers in Computational Neuroscience.</em></p><a href="https://doi.org/10.3389/fncom.2024.1445621" aria-label="Read publication">Read</a></li>
+        <li><span>2024</span><p><strong>Kettlewell, L., Sederberg, A., Smith, G.</strong> Stereotyped spatiotemporal dynamics of spontaneous activity in visual cortex prior to eye-opening.</p><a href="https://doi.org/10.1101/2024.06.25.600611" aria-label="Read publication">Read</a></li>
+        <li><span>2024</span><p><strong>Morrell, M., Nemenman, I., Sederberg, A.</strong> Neural criticality from effective latent variables. <em>eLife.</em></p><a href="https://doi.org/10.7554/eLife.89337.1" aria-label="Read publication">Read</a></li>
+        <li><span>2022</span><p><strong>Sederberg, A., Pala, A., Stanley, G.</strong> Bridging scales from spiking activity to the local field potential through latent dynamics.</p><span aria-hidden="true">—</span></li>
+        <li><span>2021</span><p><strong>Morrell, M., Sederberg, A., Nemenman, I.</strong> Latent dynamical variables produce signatures of spatiotemporal criticality in large biological systems. <em>Physical Review Letters.</em></p><span aria-hidden="true">—</span></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="contact-intro"><p class="section-number">04 / Contact</p><h2>Start a conversation.</h2></div>
+      <div class="contact-details">
+        <div><p class="eyebrow">Office</p><address>J.S. Coon Building<br>Georgia Institute of Technology<br>654 Cherry St.<br>Atlanta, GA 30332</address></div>
+        <div><p class="eyebrow">Email</p><p>asederberg6 at gatech dot edu</p></div>
+        <div><p class="eyebrow">Future researchers</p><p>Undergraduates interested in future research are encouraged to enroll in Physics of Cognition (PSYC or PHYS 4803).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><img src="assets/images/gt-extended.png" alt="Georgia Institute of Technology"><p>MaTRIX Laboratory · Georgia Tech</p><a href="#top">Back to top ↑</a></footer>
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/vendor/GLTFLoader.js" defer></script>
+  <script src="assets/models/brain-atlas-data.js" defer></script>
+  <script src="brain-3d.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

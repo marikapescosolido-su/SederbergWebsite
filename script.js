@@ -1,7 +1,213 @@
-const menuButton=document.querySelector('.menu-toggle');
-const menu=document.querySelector('.main-nav');
-const searchButton=document.querySelector('.search-toggle');
-const searchPanel=document.querySelector('.search-panel');
-menuButton?.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-searchButton?.addEventListener('click',()=>{const open=searchPanel.classList.toggle('open');searchButton.setAttribute('aria-expanded',String(open));if(open)searchPanel.querySelector('input').focus();});
-searchPanel?.addEventListener('submit',event=>{event.preventDefault();const query=new FormData(searchPanel).get('q')?.toString().trim();if(query){window.find(query);}});
+const root = document.documentElement;
+const story = document.querySelector('.scroll-story');
+const researchNarrative = document.querySelector('.research-narrative');
+const computerStory = document.querySelector('.computer-story');
+const typedWord = document.querySelector('.typed-word');
+const landingTyped = document.querySelector('.landing-typed');
+const chapters = document.querySelectorAll('.narrative-chapter');
+const personCards = document.querySelectorAll('.person[data-person]');
+const profileDialog = document.querySelector('.person-dialog');
+const header = document.querySelector('.site-header');
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.site-nav');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const mapRange = (value, start, end) => clamp((value - start) / (end - start));
+const ease = value => 1 - Math.pow(1 - value, 3);
+
+const profileData = {
+  audrey: {
+    name: 'Audrey Sederberg', role: 'Principal Investigator · GT', image: 'assets/images/audrey-sederberg.jpg',
+    description: 'I am a physicist-turned-computational neuroscientist interested in how the brain processes information at the microcircuit level. Making sense of complex, high-dimensional datasets requires new ways of looking at biological data. To do so, I draw on techniques from physics and machine learning.'
+  },
+  avishek: {
+    name: 'Avishek Chatterjee', role: 'Postdoc · UMN', image: 'assets/images/avishek-chatterjee.jpg',
+    description: 'I aim to explore how mathematical models intersect with our understanding of cognitive processes in complex decision-making tasks and the criticality of the brain in studying the network of neurons and their phase transitions. Beyond the code and brainwaves, you’ll catch me with a camera in hand, trying to freeze time one snapshot at a time.'
+  },
+  keith: {
+    name: 'Keith Van Antwerp', role: 'Research Engineer · GT', image: 'assets/images/keith-van-antwerp.jpg',
+    description: 'I explore neural structure-function in the mouse cortex through latent dynamics of spiking neural activity as a feature to predict or be predicted by digital 3D brain cell atlas area (structural) features.'
+  },
+  sam: {
+    name: 'Sam Brunson', role: 'Graduate Student · UMN', image: 'assets/images/sam-brunson.jpg',
+    description: 'I am a graduate student interested in using computational modeling to understand how various regions of the brain contribute to cognitive processes, and how those processes are interrupted in mental illnesses such as schizophrenia. I use techniques including Hidden Markov Modeling to analyze neural population data from nonhuman primates performing cognitive tasks. When I’m not in lab, I enjoy cooking, hiking, crocheting, and reading.'
+  },
+  rachel: {
+    name: 'Rachel Dick', role: 'Graduate Student · UMN', image: 'assets/images/rachel-dick.jpeg',
+    description: 'I am a graduate student exploring how individual neurons in the medial prefrontal cortex become disconnected as a result of NMDA receptor loss, which is a biomarker of schizophrenia. My work leverages single-cell measurements from patch clamp electrophysiology recordings to inform network-level estimates of population activity using computational models of the brain. I am passionate about enhancing our basic science understanding of psychiatric disorders in order to guide the development of better treatments for patients. Outside the lab, I love baking elaborate desserts, running with friends, doing grassroots democracy organizing, and tending to my small jungle of houseplants.'
+  },
+  joe: {
+    name: 'Joe Emerson', role: 'Graduate Student · UMN', image: 'assets/images/joe-emerson.jpg',
+    description: 'I am a PhD candidate working on understanding the mechanisms of visual perception. My primary focus lies in constructing detailed, implementation-level computational models of the primary visual cortex. This work is informed by cutting-edge neuroimaging techniques, notably 2-photon calcium imaging and functional magnetic resonance imaging. My projects are particularly centered on understanding how scene context affects the representation of local visual features. This research offers valuable insights into visual processing, specifically by illuminating the visual system’s remarkable capacity for prediction and inference. Outside of the lab, I’m an experienced percussionist and a novice guitarist, and enjoy playing rock and folk music.'
+  },
+  luna: {
+    name: 'Luna Kettlewell', role: 'Graduate Student · UMN', image: 'assets/images/luna-kettlewell.jpg',
+    description: 'I’m a computationally-focused graduate student interested in how the brain develops networks that can perceive the world. In my free time, you can find me baking bread, playing a video game, or climbing a wall somewhere.'
+  },
+  shane: {
+    name: 'M. Shane Li', role: 'Research Scientist · GT', image: 'assets/images/shane-li.jpg',
+    description: 'I graduated from Emory University in 2024 with a degree in Philosophy and Neuroscience & Behavioral Biology. I am currently investigating how different cell types affect latent dynamics in spike activity. I am also interested in brain waves, memory as well as philosophy of science and modern European philosophy. In my free time, I like reading, watching movies, going on walks, and spending time with my cat.'
+  },
+  vanessa: {
+    name: 'Vanessa Morgan', role: 'Graduate Student · UMN', image: 'assets/images/vanessa-morgan.png',
+    description: 'I’m a PhD student in the Graduate Program in Neuroscience, and I joined the lab in the summer of 2023. My research interests involve understanding neural dynamics and how these dynamics are different in autism. I’m particularly interested in accomplishing this using computational modeling and high field fMRI data. I’m a proudly autistic woman, and I try to integrate values held within neurodivergent communities into my work. I attended Hartwick College as a first-generation undergraduate, receiving a B.S. in computer science and a B.A. in psychology. Between then and grad school, I worked as a post-baccalaureate fellow at the NIH studying reinforcement learning in rhesus macaques. Outside of the lab, my interests include (both reading and writing) science fiction, bike rides (when the weather permits), and sewing.'
+  },
+  jennifer: {
+    name: 'Jennifer Fenton', role: 'Undergraduate Researcher · GT', image: 'assets/images/jennifer-fenton.jpg',
+    description: 'I am a 5th-year computer science undergrad with a history in neuroscience. Currently, I am exploring how activity in different brain regions correlate to cognitive processes during tasks involving working memory.'
+  },
+  dessi: {
+    name: 'Dessi Pinson', role: 'Undergraduate Researcher · GT', image: 'assets/images/dessi-pinson.png',
+    description: 'I am a pre-med undergraduate majoring in Neuroscience. I study auditory predictive processing using reservoir computing, and I am conducting a human EEG study to examine how brain responses compare to model predictions.'
+  },
+  anuk: {
+    name: 'Anuk Dias', role: 'Undergraduate Researcher · UMN/GT', image: 'assets/images/anuk-dias.jpg',
+    description: 'I am an undergraduate pursuing degrees in Psychology and Computer Science. I am studying latent dynamics in the brain and how they might be related to critical brain processes. I’m broadly interested in understanding the processes in which the brain can transform electrical and chemical information into complex behavior. Outside of the lab, I love reading (especially literary fiction and fantasy), climbing rock walls and trees, and playing new card games.'
+  },
+  eslam: {
+    name: 'Eslam Abdelaleem', role: 'Postdoc · GT', image: 'assets/images/eslam-abdelaleem.jpg',
+    description: 'Salam! I’m Eslam, and I work at the intersection of physics, biology, neuroscience, computer science, data science, and probably other fields. My current research focuses on making sense of high-dimensional neural recordings—figuring out what really matters in the data and building simple yet accurate models to describe it. I earned my undergraduate degree from Zewail City, Egypt, in 2019, where I worked on machine learning models for auditory attention and ran Monte Carlo simulations for my graduation project (because what’s physics without a little randomness?). Then, I went down the rabbit hole of theoretical physics and neural networks during my Ph.D. at Emory University under Dr. Ilya Nemenman supervision, focusing on information-theoretic approaches to dimensionality reduction—among other things. Basically, I explored better ways to compress and interpret complex data while staying true to the underlying physics. When I’m not wrangling data or tweaking models, I’m probably wondering why I learned High Valyrian during the pandemic lock down—or trying to convince people that physics and neuroscience are just two sides of the same coin.'
+  }
+};
+
+let ticking = false;
+
+function renderStory() {
+  ticking = false;
+  const scrollY = window.scrollY;
+  header.classList.toggle('scrolled', scrollY > 40);
+
+  if (reducedMotion.matches) {
+    if (typedWord) typedWord.textContent = 'people';
+    return;
+  }
+
+  if (story) {
+    const rect = story.getBoundingClientRect();
+    const travel = Math.max(1, story.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / travel);
+    const rolling = mapRange(progress, 0.08, 0.92);
+    const exiting = ease(mapRange(progress, 0.06, 0.52));
+    const revealing = ease(mapRange(progress, 0.7, 0.94));
+
+    root.style.setProperty('--progress', progress.toFixed(4));
+    root.style.setProperty('--roll', rolling.toFixed(4));
+    root.style.setProperty('--exit', exiting.toFixed(4));
+    root.style.setProperty('--reveal', revealing.toFixed(4));
+  }
+
+  if (researchNarrative) {
+    const rect = researchNarrative.getBoundingClientRect();
+    const travel = Math.max(1, researchNarrative.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / travel);
+    const brainExit = ease(mapRange(progress, 0.91, 1));
+    root.style.setProperty('--research-progress', progress.toFixed(4));
+    root.style.setProperty('--brain-exit', brainExit.toFixed(4));
+  }
+
+  if (computerStory) {
+    const rect = computerStory.getBoundingClientRect();
+    const travel = Math.max(1, computerStory.offsetHeight - window.innerHeight);
+    const progress = clamp(-rect.top / travel);
+    const zoomOut = ease(mapRange(progress, 0.03, 0.32));
+    const typeProgress = mapRange(progress, 0.31, 0.57);
+    const screenContentOpacity = 1 - ease(mapRange(progress, 0.30, 0.41));
+    const wordOpacity = ease(mapRange(progress, 0.43, 0.67));
+    const zoomIn = ease(mapRange(progress, 0.73, 0.96));
+    const hardwareOpacity = clamp(zoomOut * (1 - zoomIn));
+    const captionIn = ease(mapRange(progress, 0.13, 0.28));
+    const captionOut = ease(mapRange(progress, 0.47, 0.61));
+    const captionOpacity = clamp(captionIn * (1 - captionOut));
+    const computerScale = 1.18 - (0.46 * zoomOut) + (0.94 * zoomIn);
+    const word = 'people';
+
+    root.style.setProperty('--computer-progress', progress.toFixed(4));
+    root.style.setProperty('--computer-scale', computerScale.toFixed(4));
+    root.style.setProperty('--hardware-opacity', hardwareOpacity.toFixed(4));
+    root.style.setProperty('--screen-content-opacity', screenContentOpacity.toFixed(4));
+    root.style.setProperty('--word-opacity', wordOpacity.toFixed(4));
+    root.style.setProperty('--caption-opacity', captionOpacity.toFixed(4));
+    if (typedWord) typedWord.textContent = word.slice(0, Math.ceil(typeProgress * word.length));
+  }
+}
+
+function requestRender() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(renderStory);
+}
+
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+});
+
+navigation.addEventListener('click', event => {
+  if (!event.target.closest('a')) return;
+  menuButton.setAttribute('aria-expanded', 'false');
+  navigation.classList.remove('open');
+  document.body.classList.remove('menu-open');
+});
+
+function startLandingTyping() {
+  if (!landingTyped) return;
+  const title = 'MaTRIX Laboratory';
+  if (reducedMotion.matches) {
+    landingTyped.textContent = title;
+    return;
+  }
+  let index = 0;
+  const typeNext = () => {
+    landingTyped.textContent = title.slice(0, index);
+    if (index <= title.length) {
+      index += 1;
+      window.setTimeout(typeNext, index === 1 ? 340 : 82);
+    }
+  };
+  typeNext();
+}
+
+function openProfile(key) {
+  const profile = profileData[key];
+  if (!profile || !profileDialog) return;
+  const image = profileDialog.querySelector('.profile-image');
+  image.src = profile.image;
+  image.alt = profile.name;
+  profileDialog.querySelector('.profile-role').textContent = profile.role;
+  profileDialog.querySelector('#profile-name').textContent = profile.name;
+  profileDialog.querySelector('.profile-description').textContent = profile.description;
+  profileDialog.showModal();
+  document.body.classList.add('profile-open');
+}
+
+personCards.forEach(card => card.addEventListener('click', () => openProfile(card.dataset.person)));
+profileDialog?.querySelector('.profile-close')?.addEventListener('click', () => profileDialog.close());
+profileDialog?.addEventListener('click', event => {
+  if (event.target === profileDialog) profileDialog.close();
+});
+profileDialog?.addEventListener('close', () => document.body.classList.remove('profile-open'));
+
+window.addEventListener('scroll', requestRender, { passive: true });
+window.addEventListener('resize', requestRender);
+reducedMotion.addEventListener?.('change', requestRender);
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const chapterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in-view');
+      if (entry.target.dataset.region && researchNarrative) {
+        researchNarrative.dataset.active = entry.target.dataset.region;
+      }
+    });
+  }, { threshold: 0.42 });
+  chapters.forEach(chapter => chapterObserver.observe(chapter));
+} else {
+  chapters.forEach(chapter => chapter.classList.add('in-view'));
+}
+
+startLandingTyping();
+renderStory();
