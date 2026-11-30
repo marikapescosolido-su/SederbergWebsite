@@ -79,6 +79,10 @@ const profileData = {
   sina: {
     name: 'Sina Dabiri', role: 'PhD Candidate · Georgia Tech / Emory University', image: 'assets/images/sina-dabiri.jpg',
     description: 'I am a PhD candidate in Biomedical Engineering at Georgia Tech and Emory University, working at the intersection of computational neuroscience and neural signal processing. I develop and evaluate dimensionality reduction frameworks to study latent neural dynamics in human EEG recordings, with a focus on temporal expectation and brain-computer interfaces.'
+  },
+  seongeun: {
+    name: 'Seongeun Chung', role: 'PhD Candidate · Georgia Tech', image: 'assets/images/seongeun-chung.jpg',
+    description: 'Hi everyone, my name is Seongeun Chung! I’m a physics Ph.D. candidate interested in the low-dimensional structures present in many types of brain activity. I am currently focused on applying topological data analysis to quantify the geometrical structures in the visual representation of neural recordings. My favorite hobbies are martial arts, weightlifting, and playing bass!'
   }
 };
 
