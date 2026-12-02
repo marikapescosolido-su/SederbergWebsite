@@ -95,6 +95,10 @@ const profileData = {
   ruixuan: {
     name: 'Ruixuan Deng', role: 'Graduate Student · Georgia Tech', image: 'assets/images/ruixuan-deng.jpg',
     descriptionHtml: 'Hi! I am a Ph.D. student in Psychology (Cognition &amp; Brain Science) and a Georgia Tech AI4Science Fellow.<br><br>I study how large language models organize what they know. Using sparse autoencoders and causal interventions, I look for <em>modular, composable structure</em> inside model activations, and I draw on cognitive neuroscience to inform <em>AI safety</em>.<br><br>Before Georgia Tech, I received an M.S. in Applied Statistics from the University of Michigan, and a B.Eng. in Biomedical Engineering with a second major in Mathematics from Tsinghua University.'
+  },
+  marika: {
+    name: 'Marika Pescosolido', role: 'Undergraduate Researcher · Georgia Tech', image: 'assets/images/marika-pescosolido.jpg', imagePosition: '50% 27%',
+    description: 'Ciao! I am Marika Pescosolido (GT ’30), and I am from Italy and North Macedonia! I am currently majoring in Physics, with minors in Computation & Cognition and Aerospace Engineering. I joined the MaTRIX Lab in January 2026 and I am currently working with Lina on an information-theoretic approach to multimodal brain imaging. In my free time, I enjoy swimming and talking with people!'
   }
 };
 
