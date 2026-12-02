@@ -88,6 +88,10 @@ const profileData = {
     name: 'Lina Tewala', role: 'MD/PhD Student · Emory University / Georgia Tech', image: 'assets/images/lina-tewala.jpg',
     description: 'Hi! I am Lina, an MD/PhD student in the Emory/Georgia Tech Biomedical Engineering program. In the Sederberg lab, I am developing nonlinear information-theoretic methods for neuroimaging data analysis. I received my bachelor’s degree in biophysics from Johns Hopkins University, where I worked on research projects in quantum computing and machine learning in medicine. Outside of research, I love to bake cakes and French pastries.'
   },
+  yungying: {
+    name: 'Yung-Ying Chen', role: 'Graduate Student · Georgia Tech', image: 'assets/images/yung-ying-chen.jpg', imagePosition: '66% 30%',
+    descriptionHtml: 'Hi, I am Yung-Ying! I am a Physics Ph.D. student interested in how <strong>the</strong> structure of population neural dynamics <strong>supports</strong> learning in brains and machines. Previously, I received my M.S. in Biomedical Engineering <strong>from Carnegie Mellon University</strong>, focusing on computational neuroscience.'
+  },
   ruixuan: {
     name: 'Ruixuan Deng', role: 'Graduate Student · Georgia Tech', image: 'assets/images/ruixuan-deng.jpg',
     descriptionHtml: 'Hi! I am a Ph.D. student in Psychology (Cognition &amp; Brain Science) and a Georgia Tech AI4Science Fellow.<br><br>I study how large language models organize what they know. Using sparse autoencoders and causal interventions, I look for <em>modular, composable structure</em> inside model activations, and I draw on cognitive neuroscience to inform <em>AI safety</em>.<br><br>Before Georgia Tech, I received an M.S. in Applied Statistics from the University of Michigan, and a B.Eng. in Biomedical Engineering with a second major in Mathematics from Tsinghua University.'
@@ -364,6 +368,7 @@ function openProfile(key) {
   const image = profileDialog.querySelector('.profile-image');
   image.src = profile.image;
   image.alt = profile.name;
+  image.style.objectPosition = profile.imagePosition || '';
   renderProfileRole(profileDialog.querySelector('.profile-role'), profile.role);
   profileDialog.querySelector('#profile-name').textContent = profile.name;
   const description = profileDialog.querySelector('.profile-description');
