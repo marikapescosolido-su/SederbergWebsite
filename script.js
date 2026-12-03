@@ -6,6 +6,19 @@ const peopleSection = document.querySelector('.people-section');
 const typedWord = document.querySelector('.typed-word');
 const landingTyped = document.querySelector('.landing-typed');
 const chapters = document.querySelectorAll('.narrative-chapter');
+
+document.querySelectorAll('.album-page').forEach(page => {
+  const backFace = document.createElement('div');
+  backFace.className = 'album-page-back';
+  backFace.setAttribute('aria-hidden', 'true');
+  Array.from(page.children).forEach(child => backFace.append(child.cloneNode(true)));
+  backFace.querySelectorAll('button').forEach(button => {
+    button.tabIndex = -1;
+    button.removeAttribute('data-person');
+  });
+  page.append(backFace);
+});
+
 const personCards = document.querySelectorAll('.person[data-person], .album-profile[data-person]');
 const peopleGrid = document.querySelector('.people-grid');
 const alumniAlbum = document.querySelector('.alumni-album');
