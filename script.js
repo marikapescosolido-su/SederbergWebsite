@@ -80,6 +80,10 @@ const profileData = {
     name: 'Sina Dabiri', role: 'PhD Candidate · Georgia Tech / Emory University', image: 'assets/images/sina-dabiri.jpg',
     description: 'I am a PhD candidate in Biomedical Engineering at Georgia Tech and Emory University, working at the intersection of computational neuroscience and neural signal processing. I develop and evaluate dimensionality reduction frameworks to study latent neural dynamics in human EEG recordings, with a focus on temporal expectation and brain-computer interfaces.'
   },
+  benyuan: {
+    name: 'Benyuan Liu', role: 'PhD Candidate · Georgia Tech', image: 'assets/images/benyuan-liu.jpg', imagePosition: '50% 50%',
+    description: "I'm Benyuan Liu, a Ph.D. candidate in the School of Physics at Georgia Tech. I use tools from statistical physics, nonlinear dynamics, and field theory, together with machine learning, to study how large populations of neurons act together. My current work asks what scaling laws in neural activity really tell us about the brain, how networks in the visual cortex respond to stimuli, and how seizure dynamics connect across scales."
+  },
   seongeun: {
     name: 'Seongeun Chung', role: 'Graduate Student · Georgia Tech', image: 'assets/images/seongeun-chung.jpg',
     description: 'Hi everyone, my name is Seongeun Chung! I’m a physics Ph.D. student interested in the low-dimensional structures present in many types of brain activity. I am currently focused on applying topological data analysis to quantify the geometrical structures in the visual representation of neural recordings. My favorite hobbies are martial arts, weightlifting, and playing bass!'
@@ -122,8 +126,8 @@ function renderAlbum() {
   albumSheets.forEach((sheet, index) => {
     sheet.style.zIndex = String(albumSheets.length - index);
     if (index >= turnablePages) return;
-    const start = .12 + (index * .43 / turnablePages);
-    const end = .12 + ((index + 1) * .43 / turnablePages);
+    const start = .12 + (index * .60 / turnablePages);
+    const end = .12 + ((index + 1) * .60 / turnablePages);
     const turn = smoothStep(mapRange(progress, start, end));
     sheet.style.setProperty('--page-turn', turn.toFixed(4));
     if (turn > .5) sheet.style.zIndex = '0';
