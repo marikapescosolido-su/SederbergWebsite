@@ -114,7 +114,7 @@ function renderAlbum() {
   const rect = alumniAlbum.getBoundingClientRect();
   const travel = Math.max(1, alumniAlbum.offsetHeight - window.innerHeight);
   const progress = reducedMotion.matches ? 1 : clamp((70 - rect.top) / travel);
-  const albumOpen = smoothStep(mapRange(progress, .12, .55));
+  const albumOpen = smoothStep(mapRange(progress, .06, .18));
   alumniAlbum.style.setProperty('--album-progress', progress.toFixed(4));
   alumniAlbum.style.setProperty('--album-open', albumOpen.toFixed(4));
   if (albumBook) {
@@ -125,12 +125,13 @@ function renderAlbum() {
 
   albumSheets.forEach((sheet, index) => {
     sheet.style.zIndex = String(albumSheets.length - index);
+    sheet.style.setProperty('--sheet-index', String(index));
     if (index >= turnablePages) return;
-    const start = .12 + (index * .60 / turnablePages);
-    const end = .12 + ((index + 1) * .60 / turnablePages);
+    const start = .28 + (index * .56 / turnablePages);
+    const end = .28 + ((index + 1) * .56 / turnablePages);
     const turn = smoothStep(mapRange(progress, start, end));
     sheet.style.setProperty('--page-turn', turn.toFixed(4));
-    if (turn > .5) sheet.style.zIndex = '0';
+    if (turn > .5) sheet.style.zIndex = String(albumSheets.length + index);
   });
 }
 
