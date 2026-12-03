@@ -6,19 +6,6 @@ const peopleSection = document.querySelector('.people-section');
 const typedWord = document.querySelector('.typed-word');
 const landingTyped = document.querySelector('.landing-typed');
 const chapters = document.querySelectorAll('.narrative-chapter');
-
-document.querySelectorAll('.album-page').forEach(page => {
-  const backFace = document.createElement('div');
-  backFace.className = 'album-page-back';
-  backFace.setAttribute('aria-hidden', 'true');
-  Array.from(page.children).forEach(child => backFace.append(child.cloneNode(true)));
-  backFace.querySelectorAll('button').forEach(button => {
-    button.tabIndex = -1;
-    button.removeAttribute('data-person');
-  });
-  page.append(backFace);
-});
-
 const personCards = document.querySelectorAll('.person[data-person], .album-profile[data-person]');
 const peopleGrid = document.querySelector('.people-grid');
 const alumniAlbum = document.querySelector('.alumni-album');
@@ -144,7 +131,19 @@ function renderAlbum() {
     const end = .28 + ((index + 1) * .56 / turnablePages);
     const turn = smoothStep(mapRange(progress, start, end));
     sheet.style.setProperty('--page-turn', turn.toFixed(4));
-    if (turn > .5) sheet.style.zIndex = String(albumSheets.length + index);
+    const turned = turn > .5;
+    sheet.classList.toggle('is-turned', turned);
+    const frontGrid = sheet.querySelector(':scope > .album-photo-grid');
+    const backFace = sheet.querySelector(':scope > .album-page-back');
+    if (frontGrid) frontGrid.setAttribute('aria-hidden', String(turned));
+    if (backFace) backFace.setAttribute('aria-hidden', String(!turned));
+    sheet.querySelectorAll(':scope > .album-photo-grid .album-profile').forEach(button => {
+      button.tabIndex = turned ? -1 : 0;
+    });
+    sheet.querySelectorAll(':scope > .album-page-back .album-profile').forEach(button => {
+      button.tabIndex = turned ? 0 : -1;
+    });
+    if (turned) sheet.style.zIndex = String(albumSheets.length + index);
   });
 }
 
