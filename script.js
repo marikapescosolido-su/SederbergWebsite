@@ -409,9 +409,8 @@ if (alumniSearchInput && alumniSearchResults) {
     .map(card => ({ key: card.dataset.person, name: profileData[card.dataset.person]?.name || card.querySelector('strong')?.textContent || '' }))
     .filter((entry, index, entries) => entry.name && entries.findIndex(candidate => candidate.key === entry.key) === index)
     .sort((a, b) => {
-      const surnameA = a.name.trim().split(/\s+/).at(-1);
-      const surnameB = b.name.trim().split(/\s+/).at(-1);
-      return surnameA.localeCompare(surnameB) || a.name.localeCompare(b.name);
+      const firstName = name => name.trim().split(/\s+/).find(part => !/^[A-Z]\.$/.test(part)) || name;
+      return firstName(a.name).localeCompare(firstName(b.name)) || a.name.localeCompare(b.name);
     });
 
   const renderAlumniSearch = () => {
