@@ -6,7 +6,7 @@
   <meta name="description" content="Lab alumni of the MaTRIX Laboratory at Georgia Tech.">
   <title>Lab Alumni · MaTRIX Laboratory</title>
   <link rel="icon" href="assets/images/favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=20261202s">
+  <link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body class="alumni-page">
   <a class="skip-link" href="#alumni">Skip to content</a>
@@ -22,6 +22,14 @@
       <div><p class="alumni-kicker">The extended MaTRIX community</p><h1>Lab Alumni</h1></div>
       <p class="alumni-intro">Celebrating the researchers and students who have helped shape the questions, methods, and collaborations of MaTRIX.</p>
     </div>
+    <div class="alumni-directory-tools">
+      <p class="alumni-directory-note"><strong>Alphabetical by surname.</strong> Browse the album in order, or search for an alumnus by name.</p>
+      <div class="alumni-search">
+        <label for="alumni-search-input">Search alumni by name</label>
+        <input id="alumni-search-input" type="search" placeholder="Start typing a name…" autocomplete="off" aria-controls="alumni-search-results" aria-expanded="false">
+        <div id="alumni-search-results" class="alumni-search-results" role="listbox" aria-label="Matching alumni" hidden></div>
+      </div>
+    </div>
     <section class="alumni-album" aria-label="Scrollable lab alumni photo album">
       <div class="album-sticky">
         <div class="album-book">
@@ -34,42 +42,42 @@
           <section class="album-sheet album-page" aria-label="Alumni album page 1">
             <div class="album-page-heading"><p>MaTRIX memories</p><span>Page 01</span></div>
             <div class="album-photo-grid">
-              <button class="album-profile" type="button" data-person="dessi">
-                <span class="album-photo"><img src="assets/images/dessi-pinson.png" alt="Dessi Pinson"></span>
-                <span class="album-caption"><strong>Dessi Pinson</strong><small>Undergraduate Researcher · GT</small></span>
+              <button class="album-profile" type="button" data-person="sam">
+                <span class="album-photo"><img src="assets/images/sam-brunson.jpg" alt="Sam Brunson"></span>
+                <span class="album-caption"><strong>Sam Brunson</strong><small>Graduate Student · UMN</small></span>
               </button>
-              <button class="album-profile" type="button" data-person="jennifer">
-                <span class="album-photo"><img src="assets/images/jennifer-fenton.jpg" alt="Jennifer Fenton"></span>
-                <span class="album-caption"><strong>Jennifer Fenton</strong><small>Undergraduate Researcher · GT</small></span>
+              <button class="album-profile" type="button" data-person="avishek">
+                <span class="album-photo"><img src="assets/images/avishek-chatterjee.jpg" alt="Avishek Chatterjee"></span>
+                <span class="album-caption"><strong>Avishek Chatterjee</strong><small>Postdoc · UMN</small></span>
               </button>
               <button class="album-profile" type="button" data-person="anuk">
                 <span class="album-photo"><img src="assets/images/anuk-dias.jpg" alt="Anuk Dias"></span>
                 <span class="album-caption"><strong>Anuk Dias</strong><small>Undergraduate Researcher · UMN/GT</small></span>
               </button>
-              <button class="album-profile" type="button" data-person="shane">
-                <span class="album-photo"><img src="assets/images/shane-li.jpg" alt="M. Shane Li"></span>
-                <span class="album-caption"><strong>M. Shane Li</strong><small>Research Scientist · GT</small></span>
+              <button class="album-profile" type="button" data-person="rachel">
+                <span class="album-photo"><img src="assets/images/rachel-dick.jpeg" alt="Rachel Dick"></span>
+                <span class="album-caption"><strong>Rachel Dick</strong><small>Graduate Student · UMN</small></span>
               </button>
             </div>
             <p class="album-page-note">Researchers who helped shape MaTRIX.</p>
             <div class="album-page-back" aria-label="Alumni album page 2" aria-hidden="true">
               <div class="album-page-heading"><p>MaTRIX memories</p><span>Page 02</span></div>
               <div class="album-photo-grid">
-                <button class="album-profile" type="button" data-person="avishek">
-                  <span class="album-photo"><img src="assets/images/avishek-chatterjee.jpg" alt="Avishek Chatterjee"></span>
-                  <span class="album-caption"><strong>Avishek Chatterjee</strong><small>Postdoc · UMN</small></span>
-                </button>
-                <button class="album-profile" type="button" data-person="keith">
-                  <span class="album-photo"><img src="assets/images/keith-van-antwerp.jpg" alt="Keith Van Antwerp"></span>
-                  <span class="album-caption"><strong>Keith Van Antwerp</strong><small>Research Engineer · GT</small></span>
-                </button>
                 <button class="album-profile" type="button" data-person="joe">
                   <span class="album-photo"><img src="assets/images/joe-emerson.jpg" alt="Joe Emerson"></span>
                   <span class="album-caption"><strong>Joe Emerson</strong><small>Graduate Student · UMN</small></span>
                 </button>
-                <button class="album-profile" type="button" data-person="sam">
-                  <span class="album-photo"><img src="assets/images/sam-brunson.jpg" alt="Sam Brunson"></span>
-                  <span class="album-caption"><strong>Sam Brunson</strong><small>Graduate Student · UMN</small></span>
+                <button class="album-profile" type="button" data-person="jennifer">
+                  <span class="album-photo"><img src="assets/images/jennifer-fenton.jpg" alt="Jennifer Fenton"></span>
+                  <span class="album-caption"><strong>Jennifer Fenton</strong><small>Undergraduate Researcher · GT</small></span>
+                </button>
+                <button class="album-profile" type="button" data-person="luna">
+                  <span class="album-photo"><img src="assets/images/luna-kettlewell.jpg" alt="Luna Kettlewell"></span>
+                  <span class="album-caption"><strong>Luna Kettlewell</strong><small>Graduate Student · UMN</small></span>
+                </button>
+                <button class="album-profile" type="button" data-person="shane">
+                  <span class="album-photo"><img src="assets/images/shane-li.jpg" alt="M. Shane Li"></span>
+                  <span class="album-caption"><strong>M. Shane Li</strong><small>Research Scientist · GT</small></span>
                 </button>
               </div>
               <p class="album-page-note">Collaborators across questions and scales.</p>
@@ -78,13 +86,13 @@
           <section class="album-sheet album-page" aria-label="Alumni album page 3">
             <div class="album-page-heading"><p>MaTRIX memories</p><span>Page 03</span></div>
             <div class="album-photo-grid">
-              <button class="album-profile" type="button" data-person="rachel">
-                <span class="album-photo"><img src="assets/images/rachel-dick.jpeg" alt="Rachel Dick"></span>
-                <span class="album-caption"><strong>Rachel Dick</strong><small>Graduate Student · UMN</small></span>
+              <button class="album-profile" type="button" data-person="dessi">
+                <span class="album-photo"><img src="assets/images/dessi-pinson.png" alt="Dessi Pinson"></span>
+                <span class="album-caption"><strong>Dessi Pinson</strong><small>Undergraduate Researcher · GT</small></span>
               </button>
-              <button class="album-profile" type="button" data-person="luna">
-                <span class="album-photo"><img src="assets/images/luna-kettlewell.jpg" alt="Luna Kettlewell"></span>
-                <span class="album-caption"><strong>Luna Kettlewell</strong><small>Graduate Student · UMN</small></span>
+              <button class="album-profile" type="button" data-person="keith">
+                <span class="album-photo"><img src="assets/images/keith-van-antwerp.jpg" alt="Keith Van Antwerp"></span>
+                <span class="album-caption"><strong>Keith Van Antwerp</strong><small>Research Engineer · GT</small></span>
               </button>
             </div>
             <p class="album-page-note">Part of the extended MaTRIX community.</p>
@@ -103,6 +111,6 @@
     </div>
   </dialog>
   <footer class="site-footer"><img src="assets/images/gt-extended.png" alt="Georgia Institute of Technology"><p>MaTRIX Laboratory · Georgia Tech</p><a href="index.html#people">Current lab</a></footer>
-  <script src="script.js?v=20261202s" defer></script>
+  <script src="script.js?v=20261203a" defer></script>
 </body>
 </html>

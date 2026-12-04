@@ -12,6 +12,8 @@ const alumniAlbum = document.querySelector('.alumni-album');
 const albumBook = document.querySelector('.album-book');
 const albumSheets = document.querySelectorAll('.album-sheet');
 const albumCaptionLabels = document.querySelectorAll('.album-caption small');
+const alumniSearchInput = document.querySelector('#alumni-search-input');
+const alumniSearchResults = document.querySelector('#alumni-search-results');
 const profileDialog = document.querySelector('.person-dialog');
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
@@ -401,6 +403,60 @@ function openProfile(key) {
 }
 
 personCards.forEach(card => card.addEventListener('click', () => openProfile(card.dataset.person)));
+
+if (alumniSearchInput && alumniSearchResults) {
+  const alumniDirectory = Array.from(document.querySelectorAll('.album-profile[data-person]'))
+    .map(card => ({ key: card.dataset.person, name: profileData[card.dataset.person]?.name || card.querySelector('strong')?.textContent || '' }))
+    .filter((entry, index, entries) => entry.name && entries.findIndex(candidate => candidate.key === entry.key) === index)
+    .sort((a, b) => {
+      const surnameA = a.name.trim().split(/\s+/).at(-1);
+      const surnameB = b.name.trim().split(/\s+/).at(-1);
+      return surnameA.localeCompare(surnameB) || a.name.localeCompare(b.name);
+    });
+
+  const renderAlumniSearch = () => {
+    const query = alumniSearchInput.value.trim().toLocaleLowerCase();
+    alumniSearchResults.replaceChildren();
+    if (!query) {
+      alumniSearchResults.hidden = true;
+      alumniSearchInput.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    const matches = alumniDirectory.filter(entry => entry.name.toLocaleLowerCase().includes(query));
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.className = 'alumni-search-empty';
+      empty.textContent = 'No alumni found with that name.';
+      alumniSearchResults.append(empty);
+    } else {
+      matches.forEach(entry => {
+        const result = document.createElement('button');
+        result.type = 'button';
+        result.className = 'alumni-search-result';
+        result.setAttribute('role', 'option');
+        result.textContent = entry.name;
+        result.addEventListener('click', () => {
+          openProfile(entry.key);
+          alumniSearchResults.hidden = true;
+          alumniSearchInput.setAttribute('aria-expanded', 'false');
+        });
+        alumniSearchResults.append(result);
+      });
+    }
+    alumniSearchResults.hidden = false;
+    alumniSearchInput.setAttribute('aria-expanded', 'true');
+  };
+
+  alumniSearchInput.addEventListener('input', renderAlumniSearch);
+  alumniSearchInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      alumniSearchInput.value = '';
+      renderAlumniSearch();
+    }
+    if (event.key === 'Enter') alumniSearchResults.querySelector('.alumni-search-result')?.click();
+  });
+}
+
 profileDialog?.querySelector('.profile-close')?.addEventListener('click', () => profileDialog.close());
 profileDialog?.addEventListener('click', event => {
   if (event.target === profileDialog) profileDialog.close();
